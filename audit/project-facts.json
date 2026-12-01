@@ -1,0 +1,25 @@
+{
+  "html_bytes": 909584,
+  "lines": 1669,
+  "embedded_image_characters": 764768,
+  "embedded_images": 3,
+  "favicon_bytes": 120278,
+  "reflow_640_editor_overflow": false,
+  "ongoing_motion_after_5_seconds": [
+    {
+      "target": "olive-sway",
+      "iterations": "Infinity"
+    },
+    {
+      "target": "olive-sway",
+      "iterations": "Infinity"
+    },
+    {
+      "target": "spray",
+      "iterations": "Infinity"
+    }
+  ],
+  "running_after_reduced_motion": 0,
+  "offline_home_visible": true,
+  "offline_home_overflow": false
+}

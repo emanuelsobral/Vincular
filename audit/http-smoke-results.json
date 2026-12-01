@@ -1,0 +1,27 @@
+{
+  "tests": 5,
+  "failures": 0,
+  "errors": 0,
+  "results": [
+    {
+      "test": "test_project.ProjectTests.test_whatsapp_destinations_and_messages",
+      "status": "passed"
+    },
+    {
+      "test": "test_project.ProjectTests.test_preview_device_sizes_and_live_content",
+      "status": "passed"
+    },
+    {
+      "test": "test_project.ProjectTests.test_draft_reload_publish_restore",
+      "status": "passed"
+    },
+    {
+      "test": "test_project.ProjectTests.test_task_delivery_review_replacement",
+      "status": "passed"
+    },
+    {
+      "test": "test_project.ProjectTests.test_article_share_preserves_private_guidance",
+      "status": "passed"
+    }
+  ]
+}

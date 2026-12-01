@@ -1,0 +1,11 @@
+.venv/
+.audit-cache/
+__pycache__/
+audit/screenshots/
+dist/
+.buildenv/
+node_modules/
+.env
+.env.*
+!.env.example
+content/*.json

@@ -1,0 +1,9 @@
+[build]
+  publish = "dist"
+  command = "pip install -r tests/requirements.txt && python -m playwright install chromium && python scripts/build.py --publish"
+
+[build.environment]
+  BROWSER_CHANNEL = "chromium"
+
+# Set SITE_URL to the final HTTPS origin in the build environment.
+# Only dist/ is published; sources, tests, backups and audit are excluded.

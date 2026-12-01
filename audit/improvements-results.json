@@ -1,0 +1,55 @@
+{
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "results": [
+    {
+      "test": "__main__.Improvements.test_new_article_metadata_and_stable_route",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Improvements.test_new_backup_round_trip",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Improvements.test_new_concurrent_tab_write_does_not_overwrite",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Improvements.test_new_contact_updates_actual_whatsapp_link",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Improvements.test_new_file_reply_persists_and_downloads",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Improvements.test_new_file_size_limit_preserves_input",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Improvements.test_new_filters_and_stable_task_ids",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Improvements.test_new_library_reuse_and_archive",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Improvements.test_new_preview_enlarge_crop_and_keyboard",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Improvements.test_new_services_publish_escaped_text",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Improvements.test_new_settings_draft_preview_publish_restore",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Improvements.test_new_task_persists_after_reload",
+      "status": "passed"
+    }
+  ]
+}

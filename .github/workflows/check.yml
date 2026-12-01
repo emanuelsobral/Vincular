@@ -1,0 +1,39 @@
+name: Validar Vincular
+on: [push, pull_request]
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r tests/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/build.py
+      - run: python tests/test_project.py
+        env:
+          BROWSER_CHANNEL: chromium
+      - run: python tests/test_improvements.py
+        env:
+          BROWSER_CHANNEL: chromium
+      - run: python tests/inspect_design.py
+        env:
+          BROWSER_CHANNEL: chromium
+      - run: python scripts/build.py --publish
+        env:
+          BROWSER_CHANNEL: chromium
+      - run: python tests/serve_and_test.py
+        env:
+          BROWSER_CHANNEL: chromium
+      - run: python tests/serve_and_test.py --public
+        env:
+          BROWSER_CHANNEL: chromium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencias-vincular
+          path: |
+            audit/*.json
+            audit/screenshots
+            dist

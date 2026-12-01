@@ -1,0 +1,35 @@
+test_article_share_preserves_private_guidance (__main__.ProjectTests.test_article_share_preserves_private_guidance) ... ok
+test_blog_publish_and_read (__main__.ProjectTests.test_blog_publish_and_read) ... ok
+test_conflicting_revision_is_rejected (__main__.ProjectTests.test_conflicting_revision_is_rejected) ... ok
+test_corrupt_draft_date_does_not_crash_editor (__main__.ProjectTests.test_corrupt_draft_date_does_not_crash_editor) ... ok
+test_corrupt_json_falls_back_safely (__main__.ProjectTests.test_corrupt_json_falls_back_safely) ... ok
+test_dialog_escape_and_focus_return (__main__.ProjectTests.test_dialog_escape_and_focus_return) ... ok
+test_draft_reload_publish_restore (__main__.ProjectTests.test_draft_reload_publish_restore) ... ok
+test_drive_rejects_lookalike_host (__main__.ProjectTests.test_drive_rejects_lookalike_host) ... ok
+test_error_focus_points_to_invalid_field (__main__.ProjectTests.test_error_focus_points_to_invalid_field) ... ok
+test_family_is_distinct_from_parental (__main__.ProjectTests.test_family_is_distinct_from_parental) ... ok
+test_file_reply_can_be_downloaded (__main__.ProjectTests.test_file_reply_can_be_downloaded) ... ok
+test_html_input_rendered_as_text (__main__.ProjectTests.test_html_input_rendered_as_text) ... ok
+test_invalid_article_has_unavailable_state (__main__.ProjectTests.test_invalid_article_has_unavailable_state) ... ok
+test_invalid_photo_keeps_existing_content (__main__.ProjectTests.test_invalid_photo_keeps_existing_content) ... ok
+test_invalid_profile_does_not_select_another_person (__main__.ProjectTests.test_invalid_profile_does_not_select_another_person) ... ok
+test_keyboard_menu_and_skip (__main__.ProjectTests.test_keyboard_menu_and_skip) ... ok
+test_long_content_does_not_overflow (__main__.ProjectTests.test_long_content_does_not_overflow) ... ok
+test_photo_publish_restore (__main__.ProjectTests.test_photo_publish_restore) ... ok
+test_preview_device_sizes_and_live_content (__main__.ProjectTests.test_preview_device_sizes_and_live_content) ... ok
+test_reduced_motion_has_no_running_animation (__main__.ProjectTests.test_reduced_motion_has_no_running_animation) ... ok
+test_reply_method_switch_preserves_file (__main__.ProjectTests.test_reply_method_switch_preserves_file) ... ok
+test_reply_method_switch_preserves_text (__main__.ProjectTests.test_reply_method_switch_preserves_text) ... ok
+test_responsive_routes (__main__.ProjectTests.test_responsive_routes) ... ok
+test_saved_cover_clears_pending_changes (__main__.ProjectTests.test_saved_cover_clears_pending_changes) ... ok
+test_storage_quota_failure_keeps_edits (__main__.ProjectTests.test_storage_quota_failure_keeps_edits) ... ok
+test_successful_save_restores_keyboard_focus (__main__.ProjectTests.test_successful_save_restores_keyboard_focus) ... ok
+test_task_delivery_review_replacement (__main__.ProjectTests.test_task_delivery_review_replacement) ... ok
+test_unassigned_article_deep_link_blocked_in_selected_profile (__main__.ProjectTests.test_unassigned_article_deep_link_blocked_in_selected_profile) ... ok
+test_unsaved_cover_survives_navigation_or_warns (__main__.ProjectTests.test_unsaved_cover_survives_navigation_or_warns) ... ok
+test_whatsapp_destinations_and_messages (__main__.ProjectTests.test_whatsapp_destinations_and_messages) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 56.505s
+
+OK
