@@ -11,19 +11,23 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
   <style>{{CSS}}</style>
 </head>
-<body>
+<body class="portal-body">
   <a class="skip" href="#principal">Pular para o conteúdo</a>
-  <header id="header">
+  <header id="header" class="portal-header">
     <div class="wrap navrow portal-bar">
       <a class="brand" href="/" aria-label="Voltar para a página inicial da Vincular">
         <span><b>Vincular</b><small>Clínica de psicologia</small></span>
       </a>
-      <span class="portal-label" id="portal-role-label">Área do paciente</span>
-      <a class="portal-exit" href="/">Voltar ao site</a>
+      <span class="portal-label" id="portal-role-label">Área reservada</span>
+      <div class="portal-bar-end">
+        <span class="portal-user-email" id="portal-user-email" hidden></span>
+        <button class="portal-bar-link" type="button" id="logout-btn" hidden>Sair</button>
+        <a class="portal-exit" href="/">Voltar ao site</a>
+      </div>
     </div>
   </header>
   <main id="principal" tabindex="-1">
-    <div class="wrap page"><p class="meta">Carregando área reservada…</p></div>
+    <div class="wrap portal-shell"><p class="meta">Carregando área reservada…</p></div>
   </main>
   <dialog id="dialog" aria-labelledby="modal-heading"><div id="modal"></div></dialog>
   <div id="notice" role="status"></div>

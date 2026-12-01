@@ -6,7 +6,18 @@
   const dialog = $('#dialog');
   const modal = $('#modal');
   const roleLabel = $('#portal-role-label');
+  const userEmailEl = $('#portal-user-email');
+  const logoutBtn = $('#logout-btn');
   const Identity = window.VincularIdentity;
+
+  const ICONS = {
+    materiais: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    tarefas: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+    devolucoes: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+    pacientes: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    plus: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+    download: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  };
 
   const state = {
     session: null,
@@ -14,6 +25,19 @@
     tab: 'materiais',
     inviteToken: null,
   };
+
+  function syncTopbar(email = '', label = 'Área reservada') {
+    roleLabel.textContent = label;
+    if (email) {
+      userEmailEl.textContent = email;
+      userEmailEl.hidden = false;
+      logoutBtn.hidden = false;
+    } else {
+      userEmailEl.textContent = '';
+      userEmailEl.hidden = true;
+      logoutBtn.hidden = true;
+    }
+  }
 
   function notify(msg) {
     const el = $('#notice');
@@ -44,12 +68,7 @@
     const contentType = file.type || 'application/octet-stream';
     const { attachmentId, uploadUrl } = await api('/api/portal/files', {
       method: 'POST',
-      body: JSON.stringify({
-        fileName: file.name,
-        contentType,
-        sizeBytes: file.size,
-        patientId,
-      }),
+      body: JSON.stringify({ fileName: file.name, contentType, sizeBytes: file.size, patientId }),
     });
     const put = await fetch(uploadUrl, {
       method: 'PUT',
@@ -66,12 +85,11 @@
   }
 
   function renderAuth(mode = 'login', message = '') {
-    roleLabel.textContent = 'Acesso reservado';
+    syncTopbar('', 'Acesso reservado');
     if (mode === 'invite') {
-      main.innerHTML = `<div class="wrap page"><div class="entry">
-        <div class="kicker">Convite da Vincular</div>
+      main.innerHTML = `<div class="wrap portal-auth-wrap"><div class="entry portal-entry">
         <h1>Crie sua senha</h1>
-        <p>Escolha uma senha segura para acessar seus materiais e tarefas com Danielle Faria.</p>
+        <p class="portal-entry-sub">Escolha uma senha pessoal para acessar seus materiais e tarefas com Danielle Faria.</p>
         <form class="forms" id="invite-form">
           <label>Nova senha (mínimo 8 caracteres)<input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
           <label>Confirmar senha<input type="password" name="confirm" minlength="8" required autocomplete="new-password"></label>
@@ -81,18 +99,17 @@
       </div></div>`;
       return;
     }
-    main.innerHTML = `<div class="wrap page"><div class="entry">
-      <div class="kicker">Vincular · Acesso seguro</div>
+    main.innerHTML = `<div class="wrap portal-auth-wrap"><div class="entry portal-entry">
       <h1>Entrar na área reservada</h1>
-      <p>Use o e-mail convidado por Danielle e sua senha pessoal.</p>
-      ${message ? `<p class="meta">${esc(message)}</p>` : ''}
+      <p class="portal-entry-sub">Use o e-mail convidado por Danielle e sua senha pessoal.</p>
+      ${message ? `<p class="portal-banner">${esc(message)}</p>` : ''}
       <form class="forms" id="login-form">
         <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
         <label>Senha<input type="password" name="password" required autocomplete="current-password"></label>
         <p class="error" role="alert"></p>
-        <div class="cover-ops">
+        <div class="portal-auth-actions">
           <button class="btn" type="submit">Entrar</button>
-          <button class="btn outline" type="button" id="recover-btn">Esqueci minha senha</button>
+          <button class="under" type="button" id="recover-btn">Esqueci minha senha</button>
         </div>
       </form>
     </div></div>`;
@@ -105,86 +122,159 @@
   function renderPortal() {
     const { session, data } = state;
     const isAdmin = session.isAdmin;
-    roleLabel.textContent = isAdmin ? 'Painel da Danielle' : `Área do paciente · ${session.patient?.roleLabel || 'Paciente'}`;
+    syncTopbar(session.email, isAdmin ? 'Painel da Danielle' : `Área do paciente · ${session.patient?.roleLabel || 'Paciente'}`);
+
+    const activeMaterials = (data.materials || []).filter((m) => !m.archived);
+    const activeTasks = (data.tasks || []).filter((t) => !t.archived);
+    const pendingReviews = activeTasks.filter((t) => t.reply_sent_at && !t.reviewed_at);
+    const deliveredTasks = activeTasks.filter((t) => t.reply_sent_at);
+    const patients = data.patients || [];
 
     const tabs = isAdmin
-      ? [['materiais', 'Materiais'], ['tarefas', 'Tarefas'], ['devolucoes', 'Devoluções'], ['pacientes', 'Pacientes']]
-      : [['materiais', 'Meus materiais'], ['tarefas', 'Minhas tarefas']];
+      ? [
+          ['materiais', 'Materiais', activeMaterials.length],
+          ['tarefas', 'Tarefas', activeTasks.length],
+          ['devolucoes', 'Devoluções', pendingReviews.length || deliveredTasks.length, pendingReviews.length > 0],
+          ['pacientes', 'Pacientes', patients.filter((p) => p.active).length],
+        ]
+      : [
+          ['materiais', 'Meus materiais', activeMaterials.length],
+          ['tarefas', 'Minhas tarefas', activeTasks.length],
+        ];
     if (!tabs.some(([k]) => k === state.tab)) state.tab = tabs[0][0];
 
-    let body = '';
+    let headTitle = '', headDesc = '', headAction = '', listHtml = '';
+
     if (state.tab === 'materiais') {
-      const list = (data.materials || []).filter((m) => !m.archived);
-      body += `<h2 class="work-title">${isAdmin ? 'Materiais compartilhados' : 'Meus materiais'}</h2>`;
-      body += `<p class="work-desc">${isAdmin ? 'Envie PDFs, imagens ou links para um paciente específico.' : 'Arquivos e leituras que Danielle compartilhou com você.'}</p>`;
-      if (isAdmin) body += `<button class="btn" type="button" data-open="new-material">Compartilhar material</button>`;
-      body += list.length
-        ? list.map((m) => {
-            const meta = (isAdmin ? patientName(m.patient_id) + ' · ' : '') + m.kind + ' · ' + fmtDate(m.created_at);
-            const btn = m.attachment_id
-              ? `<button class="btn outline" type="button" data-download="${esc(m.attachment_id)}">Baixar ${esc(m.file_name || 'anexo')}</button>`
+      headTitle = isAdmin ? 'Materiais compartilhados' : 'Meus materiais';
+      headDesc = isAdmin
+        ? 'Envie PDFs, imagens ou links de leitura para cada paciente.'
+        : 'Arquivos e leituras que Danielle compartilhou com você.';
+      if (isAdmin) headAction = `<button class="btn" type="button" data-open="new-material">${ICONS.plus}Compartilhar material</button>`;
+      listHtml = activeMaterials.length
+        ? activeMaterials.map((m) => {
+            const meta = [isAdmin ? patientName(m.patient_id) : '', m.kind, fmtDate(m.created_at)].filter(Boolean).join(' · ');
+            const primaryBtn = m.attachment_id
+              ? `<button class="btn outline" type="button" data-download="${esc(m.attachment_id)}">${ICONS.download}Baixar ${esc(m.file_name || 'anexo')}</button>`
               : m.external_link
               ? `<a class="btn outline" href="${esc(m.external_link)}" target="_blank" rel="noopener noreferrer">Abrir link</a>`
               : '';
-            const arch = isAdmin ? `<button class="under" type="button" data-archive="material" data-id="${esc(m.id)}">Arquivar</button>` : '';
-            return `<div class="item"><div><span class="type">${esc(meta)}</span><h3>${esc(m.title)}</h3><p>${esc(m.body)}</p>${arch}</div>${btn}</div>`;
+            const archBtn = isAdmin ? `<button class="portal-subtle-btn" type="button" data-archive="material" data-id="${esc(m.id)}">Arquivar</button>` : '';
+            return `<article class="portal-card">
+              <div class="portal-card-body">
+                <span class="portal-meta">${esc(meta)}</span>
+                <h3>${esc(m.title)}</h3>
+                <p>${esc(m.body)}</p>
+              </div>
+              <div class="portal-card-actions">${primaryBtn}${archBtn}</div>
+            </article>`;
           }).join('')
-        : `<p class="empty">Nenhum material disponível ainda.</p>`;
+        : `<div class="portal-empty"><p>Nenhum material compartilhado ainda.</p>${isAdmin ? '<p>Clique em <strong>Compartilhar material</strong> para enviar o primeiro PDF ou link.</p>' : ''}</div>`;
     }
 
     if (state.tab === 'tarefas') {
-      const list = (data.tasks || []).filter((t) => !t.archived);
-      body += `<h2 class="work-title">${isAdmin ? 'Tarefas enviadas' : 'Minhas tarefas'}</h2>`;
-      body += `<p class="work-desc">${isAdmin ? 'Proponha atividades e acompanhe as entregas.' : 'Abra uma tarefa para responder em texto, link ou PDF.'}</p>`;
-      if (isAdmin) body += `<button class="btn" type="button" data-open="new-task">Criar tarefa</button>`;
-      body += list.length
-        ? list.map((t) => {
-            const status = !t.reply_sent_at ? 'Aguardando resposta' : t.reviewed_at ? 'Revisada por Danielle' : 'Aguardando revisão';
-            const meta = (isAdmin ? patientName(t.patient_id) + ' · ' : '') + status;
+      headTitle = isAdmin ? 'Tarefas enviadas' : 'Minhas tarefas';
+      headDesc = isAdmin
+        ? 'Proponha atividades e acompanhe as entregas de cada paciente.'
+        : 'Abra uma atividade para responder por texto, link ou PDF.';
+      if (isAdmin) headAction = `<button class="btn" type="button" data-open="new-task">${ICONS.plus}Criar tarefa</button>`;
+      listHtml = activeTasks.length
+        ? activeTasks.map((t) => {
+            const statusText = !t.reply_sent_at ? 'Aguardando resposta' : t.reviewed_at ? 'Revisada' : 'Aguardando revisão';
+            const statusTone = !t.reply_sent_at ? 'neutral' : t.reviewed_at ? 'ok' : 'warn';
             const taskFile = t.attachment_id
-              ? `<p><button class="under" type="button" data-download="${esc(t.attachment_id)}">Baixar anexo da tarefa (${esc(t.task_file_name || 'arquivo')})</button></p>`
+              ? `<p class="portal-inline-file"><button class="under" type="button" data-download="${esc(t.attachment_id)}">Baixar anexo (${esc(t.task_file_name || 'arquivo')})</button></p>`
               : '';
-            const act = isAdmin
-              ? (t.reply_sent_at ? `<button class="btn outline" type="button" data-view-task="${esc(t.id)}">Ver entrega</button>` : `<button class="under" type="button" data-archive="task" data-id="${esc(t.id)}">Arquivar</button>`)
-              : `<button class="btn outline" type="button" data-reply-task="${esc(t.id)}">${t.reply_sent_at ? 'Ver / atualizar entrega' : 'Responder'}</button>`;
-            return `<div class="item"><div><span class="type">${esc(meta)}</span><h3>${esc(t.title)}</h3><p>${esc(t.body)}</p>${taskFile}</div>${act}</div>`;
+            const primaryBtn = isAdmin
+              ? (t.reply_sent_at ? `<button class="btn outline" type="button" data-view-task="${esc(t.id)}">Ver entrega</button>` : '')
+              : `<button class="btn outline" type="button" data-reply-task="${esc(t.id)}">${t.reply_sent_at ? 'Atualizar entrega' : 'Responder'}</button>`;
+            const archBtn = isAdmin ? `<button class="portal-subtle-btn" type="button" data-archive="task" data-id="${esc(t.id)}">Arquivar</button>` : '';
+            return `<article class="portal-card">
+              <div class="portal-card-body">
+                <div class="portal-meta-row">
+                  ${isAdmin ? `<span class="portal-meta">${esc(patientName(t.patient_id))}</span>` : ''}
+                  <span class="portal-pill is-${statusTone}">${esc(statusText)}</span>
+                </div>
+                <h3>${esc(t.title)}</h3>
+                <p>${esc(t.body)}</p>
+                ${taskFile}
+              </div>
+              <div class="portal-card-actions">${primaryBtn}${archBtn}</div>
+            </article>`;
           }).join('')
-        : `<p class="empty">Nenhuma tarefa disponível ainda.</p>`;
+        : `<div class="portal-empty"><p>Nenhuma tarefa disponível no momento.</p></div>`;
     }
 
     if (isAdmin && state.tab === 'devolucoes') {
-      const delivered = (data.tasks || []).filter((t) => !t.archived && t.reply_sent_at);
-      body += `<h2 class="work-title">Devoluções</h2><p class="work-desc">Respostas enviadas pelos pacientes.</p>`;
-      body += delivered.length
-        ? delivered.map((t) => {
-            const status = t.reviewed_at ? 'Revisada em ' + fmtDate(t.reviewed_at) : 'Para revisar';
-            return `<div class="item"><div><span class="type">${esc(patientName(t.patient_id))} · ${esc(status)}</span><h3>${esc(t.title)}</h3><p>Entregue em ${esc(fmtDate(t.reply_sent_at))}</p></div><button class="btn outline" type="button" data-view-task="${esc(t.id)}">${t.reviewed_at ? 'Ver devolução' : 'Revisar'}</button></div>`;
+      headTitle = 'Devoluções';
+      headDesc = 'Confira o que os pacientes enviaram e registre a revisão.';
+      listHtml = deliveredTasks.length
+        ? deliveredTasks.map((t) => {
+            const tone = t.reviewed_at ? 'ok' : 'warn';
+            const label = t.reviewed_at ? 'Revisada em ' + fmtDate(t.reviewed_at) : 'Para revisar';
+            return `<article class="portal-card">
+              <div class="portal-card-body">
+                <div class="portal-meta-row">
+                  <span class="portal-meta">${esc(patientName(t.patient_id))}</span>
+                  <span class="portal-pill is-${tone}">${esc(label)}</span>
+                </div>
+                <h3>${esc(t.title)}</h3>
+                <p>Entregue em ${esc(fmtDate(t.reply_sent_at))}</p>
+              </div>
+              <div class="portal-card-actions">
+                <button class="btn ${t.reviewed_at ? 'outline' : ''}" type="button" data-view-task="${esc(t.id)}">${t.reviewed_at ? 'Ver devolução' : 'Revisar entrega'}</button>
+              </div>
+            </article>`;
           }).join('')
-        : `<p class="empty">As respostas às tarefas aparecerão aqui.</p>`;
+        : `<div class="portal-empty"><p>As respostas às tarefas aparecerão aqui assim que os pacientes enviarem.</p></div>`;
     }
 
     if (isAdmin && state.tab === 'pacientes') {
-      const patients = data.patients || [];
-      body += `<h2 class="work-title">Pacientes</h2><p class="work-desc">Cadastre pacientes e envie o convite por e-mail para que criem a própria senha.</p>`;
-      body += `<button class="btn" type="button" data-open="new-patient">Cadastrar e convidar paciente</button>`;
-      body += patients.length
+      headTitle = 'Pacientes';
+      headDesc = 'Cadastre quem terá acesso à área reservada e envie o convite por e-mail.';
+      headAction = `<button class="btn" type="button" data-open="new-patient">${ICONS.plus}Cadastrar paciente</button>`;
+      listHtml = patients.length
         ? patients.map((p) => {
+            const tone = !p.active ? 'neutral' : p.registered ? 'ok' : 'warn';
             const status = !p.active ? 'Desativado' : p.registered ? 'Ativo' : 'Convite pendente';
-            return `<div class="item"><div><span class="type">${esc(p.role_label)} · ${esc(status)}</span><h3>${esc(p.name)}</h3><p>${esc(p.email)}</p></div><button class="btn outline" type="button" data-toggle-patient="${esc(p.id)}" data-next="${p.active ? 'false' : 'true'}">${p.active ? 'Desativar' : 'Reativar'}</button></div>`;
+            return `<article class="portal-card">
+              <div class="portal-card-body">
+                <div class="portal-meta-row">
+                  <span class="portal-meta">${esc(p.role_label)}</span>
+                  <span class="portal-pill is-${tone}">${esc(status)}</span>
+                </div>
+                <h3>${esc(p.name)}</h3>
+                <p>${esc(p.email)}</p>
+              </div>
+              <div class="portal-card-actions">
+                <button class="btn outline" type="button" data-toggle-patient="${esc(p.id)}" data-next="${p.active ? 'false' : 'true'}">${p.active ? 'Desativar acesso' : 'Reativar acesso'}</button>
+              </div>
+            </article>`;
           }).join('')
-        : `<p class="empty">Nenhum paciente cadastrado ainda.</p>`;
+        : `<div class="portal-empty"><p>Nenhum paciente cadastrado ainda.</p><p>Clique em <strong>Cadastrar paciente</strong> para enviar o primeiro convite.</p></div>`;
     }
 
-    const nav = tabs.map(([k, label]) => `<button type="button" class="side-btn" data-tab="${k}" ${k === state.tab ? 'aria-current="page"' : ''}>${esc(label)}</button>`).join('');
-    main.innerHTML = `<div class="wrap page">
-      <div class="page-head">
-        <div class="kicker">${esc(isAdmin ? 'Vincular · Espaço profissional' : 'Área do paciente')}</div>
-        <h1>${esc(isAdmin ? 'Painel da Danielle' : session.patient?.name || session.email)}</h1>
-        <button class="under" type="button" id="logout-btn">Sair (${esc(session.email)})</button>
-      </div>
-      <div class="workspace">
-        <nav class="side" aria-label="Navegação do portal"><span class="meta">Navegação</span>${nav}</nav>
-        <section>${body}</section>
+    const nav = tabs
+      .map(([k, label, count, highlight]) => `<button type="button" class="side-btn" data-tab="${k}" ${k === state.tab ? 'aria-current="page"' : ''}>
+        ${ICONS[k] || ''}<span>${esc(label)}</span>${count ? `<em class="side-count ${highlight ? 'is-alert' : ''}">${count}</em>` : ''}
+      </button>`)
+      .join('');
+
+    main.innerHTML = `<div class="wrap portal-shell">
+      <div class="portal-workspace">
+        <aside class="portal-sidebar">
+          <nav class="side portal-side" aria-label="Navegação do portal">${nav}</nav>
+        </aside>
+        <section class="portal-content">
+          <header class="portal-section-head">
+            <div>
+              <h1>${esc(headTitle)}</h1>
+              <p>${esc(headDesc)}</p>
+            </div>
+            ${headAction ? `<div class="portal-section-cta">${headAction}</div>` : ''}
+          </header>
+          <div class="portal-list">${listHtml}</div>
+        </section>
       </div>
     </div>`;
   }
@@ -196,7 +286,8 @@
       return;
     }
     if (!state.session.isAdmin && !state.session.patient) {
-      main.innerHTML = `<div class="wrap page"><div class="entry"><h1>Acesso pendente</h1><p>Seu e-mail (${esc(state.session.email)}) ainda não está vinculado a um perfil ativo. Fale com Danielle.</p><button class="btn outline" type="button" id="logout-btn">Sair</button></div></div>`;
+      syncTopbar(state.session.email, 'Acesso pendente');
+      main.innerHTML = `<div class="wrap portal-auth-wrap"><div class="entry portal-entry"><h1>Acesso pendente</h1><p class="portal-entry-sub">Seu e-mail (${esc(state.session.email)}) ainda não está vinculado a um perfil ativo. Fale com Danielle.</p></div></div>`;
       return;
     }
     state.data = await api('/api/portal/data');
@@ -259,7 +350,7 @@
         <label>Nome completo<input name="name" required maxlength="120"></label>
         <label>E-mail<input type="email" name="email" required></label>
         <label>Tipo de perfil<input name="roleLabel" value="Paciente adulto" maxlength="60"></label>
-        <label><input type="checkbox" name="sendInvite" checked> Enviar convite por e-mail para criar senha</label>
+        <label class="portal-check"><input type="checkbox" name="sendInvite" checked><span>Enviar convite por e-mail para criar senha</span></label>
         <p class="error" role="alert"></p>
         <button class="btn" type="submit">Salvar e convidar</button>
       </form>`);
@@ -321,10 +412,10 @@
         : t.reply_method === 'drive'
         ? `<p><a class="under" href="${esc(t.reply_link)}" target="_blank" rel="noopener noreferrer">Abrir link enviado</a></p>`
         : t.reply_attachment_id
-        ? `<p><button class="btn outline" type="button" data-download="${esc(t.reply_attachment_id)}">Baixar ${esc(t.reply_file_name || 'anexo')}</button></p>`
+        ? `<p><button class="btn outline" type="button" data-download="${esc(t.reply_attachment_id)}">${ICONS.download}Baixar ${esc(t.reply_file_name || 'anexo')}</button></p>`
         : '<p>Sem conteúdo anexado.</p>';
       const reviewBtn = !t.reviewed_at
-        ? `<button class="btn" type="button" data-mark-reviewed="${esc(t.id)}">Marcar como revisada</button>`
+        ? `<div class="dialog-acts"><button class="btn" type="button" data-mark-reviewed="${esc(t.id)}">Marcar como revisada</button></div>`
         : `<p class="meta">Revisada em ${esc(fmtDate(t.reviewed_at))}</p>`;
       openModal(t.title, `<p class="meta">${esc(patientName(t.patient_id))} · Entregue em ${esc(fmtDate(t.reply_sent_at))}</p>${content}${reviewBtn}`);
       return;

@@ -519,9 +519,70 @@ main[data-enter="page"] > .page > :not(.prose),main[data-enter="page"] > .page >
   .about-intro { grid-template-columns:minmax(0,1fr); }
   .about-intro .portrait-slot { width:min(calc(100% - 36px),320px);max-width:none;justify-self:center; }
 }
-.side .side-btn { display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:.94rem;text-align:left;cursor:pointer;transition:background-color 180ms ease,color 180ms ease; }
+.side .side-btn { display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:.93rem;font-weight:500;text-align:left;cursor:pointer;transition:background-color 160ms ease,color 160ms ease; }
+.side .side-btn .ico { width:18px;height:18px;color:var(--olive);opacity:.85; }
 .side .side-btn:not([aria-current]):hover { background:#dce4d2; }
-.side .side-btn[aria-current] { background:var(--paper);color:var(--leaf-deep);font-weight:700; }
+.side .side-btn[aria-current] { background:var(--surface);color:var(--leaf-deep);font-weight:700;box-shadow:0 1px 3px rgba(36,52,37,.08); }
+.side .side-btn[aria-current] .ico { opacity:1; }
+.side-count { margin-left:auto;font-style:normal;font-size:.76rem;font-weight:700;min-width:22px;height:22px;padding:0 7px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:#dde3d4;color:var(--leaf-deep); }
+.side-count.is-alert { background:var(--clay);color:var(--paper); }
+
+/* Portal autenticado (/portal/) */
+.portal-header { background:var(--surface); }
+.portal-bar-end { margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap; }
+.portal-user-email { font-size:.84rem;color:var(--muted); }
+.portal-bar-link { border:0;background:none;padding:0;min-height:44px;font-size:.86rem;font-weight:600;color:var(--clay);text-decoration:underline;text-underline-offset:4px; }
+.portal-shell { padding-block:clamp(24px,3.5vw,44px) 64px;max-width:72rem; }
+.portal-auth-wrap { padding-block:clamp(36px,7vh,76px) 64px; }
+.portal-entry h1 { font-size:clamp(2.1rem,4vw,2.9rem);margin:0 0 10px; }
+.portal-entry-sub { color:var(--muted);margin:0 0 24px; }
+.portal-banner { padding:12px 14px;border-radius:10px;background:var(--leaf-wash);color:var(--leaf-deep);font-size:.9rem;margin:0 0 18px; }
+.portal-auth-actions { display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:6px; }
+.portal-auth-actions .btn { margin-top:0; }
+.portal-check { display:flex!important;align-items:center;gap:10px!important;font-weight:500!important; }
+.portal-check input { width:18px;height:18px;min-height:0!important;accent-color:var(--olive);flex:none; }
+
+.portal-workspace { display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(24px,3.5vw,48px);align-items:start; }
+.portal-side { display:grid;gap:4px;padding:10px;background:var(--leaf-wash);border:1px solid #d7decb;border-radius:16px; }
+.portal-content { min-width:0; }
+.portal-section-head { display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid var(--line); }
+.portal-section-head h1 { font-size:clamp(2rem,3.4vw,2.75rem);margin:0 0 6px;line-height:1.12; }
+.portal-section-head p { color:var(--muted);font-size:.96rem;max-width:56ch; }
+.portal-section-cta { flex:none; }
+.portal-section-cta .btn .ico, .portal-card-actions .btn .ico { width:16px;height:16px; }
+
+.portal-list { display:grid;gap:14px; }
+.portal-card { display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;transition:border-color 160ms ease; }
+.portal-card:hover { border-color:#a9b49a; }
+.portal-card-body { min-width:0;display:grid;gap:6px; }
+.portal-card-body h3 { font-size:1.35rem;line-height:1.25;margin:0; }
+.portal-card-body p { color:var(--muted);font-size:.94rem;line-height:1.6;max-width:62ch;margin:0; }
+.portal-meta-row { display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+.portal-meta { font-size:.82rem;font-weight:600;color:var(--clay); }
+.portal-pill { display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:600; }
+.portal-pill.is-ok { background:#e3ecd9;color:var(--leaf-deep); }
+.portal-pill.is-warn { background:#f5e5d9;color:#7a432b; }
+.portal-pill.is-neutral { background:var(--soft);color:var(--muted); }
+.portal-inline-file { margin-top:4px!important; }
+.portal-card-actions { display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none; }
+.portal-subtle-btn { border:0;background:none;padding:4px 2px;font-size:.82rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px; }
+.portal-subtle-btn:hover { color:var(--clay); }
+.portal-empty { padding:36px 28px;border:1px dashed #b9bea9;border-radius:14px;background:var(--surface);color:var(--muted);display:grid;gap:6px; }
+.portal-empty strong { color:var(--ink); }
+
+@media (max-width:860px) {
+  .portal-workspace { grid-template-columns:1fr;gap:20px; }
+  .portal-side { grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px; }
+  .portal-section-head { flex-direction:column;align-items:stretch;gap:14px;padding-bottom:16px;margin-bottom:18px; }
+  .portal-section-cta .btn { width:100%; }
+}
+@media (max-width:620px) {
+  .portal-bar-end { grid-column:2;grid-row:1;gap:12px; }
+  .portal-user-email { display:none; }
+  .portal-card { flex-direction:column;align-items:stretch;gap:16px;padding:18px; }
+  .portal-card-actions { flex-direction:row;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--soft); }
+  .portal-card-actions .btn { flex:1; }
+}
 </style>
 </head>
 <body><a class="skip" href="#principal">Pular para o conteúdo</a><header id="header"></header><main id="principal" tabindex="-1"><div class="wrap page"><h1>Vincular</h1><p>Clínica de psicologia · Danielle Faria</p><p>Conheça os atendimentos e converse sobre o primeiro encontro.</p><a class="btn" href="https://wa.me/5513988807364">Falar pelo WhatsApp</a></div></main><footer id="footer"></footer>
