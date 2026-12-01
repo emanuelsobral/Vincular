@@ -14,11 +14,11 @@ export const ALLOWED_MIME_TYPES = new Set([
 ]);
 
 function getB2Config() {
-  const endpoint = Netlify.env.get("B2_ENDPOINT");
-  const region = Netlify.env.get("B2_REGION") || "us-west-004";
-  const bucket = Netlify.env.get("B2_BUCKET");
-  const keyId = Netlify.env.get("B2_KEY_ID");
-  const appKey = Netlify.env.get("B2_APP_KEY");
+  const endpoint = (Netlify.env.get("B2_ENDPOINT") || "").trim().replace(/\/+$/, "");
+  const region = (Netlify.env.get("B2_REGION") || "us-west-004").trim().replace(/^\.+|\.+$/g, "");
+  const bucket = (Netlify.env.get("B2_BUCKET") || "").trim();
+  const keyId = (Netlify.env.get("B2_KEY_ID") || "").trim();
+  const appKey = (Netlify.env.get("B2_APP_KEY") || "").trim();
   if (!endpoint || !bucket || !keyId || !appKey) {
     throw new Error("Variáveis do Backblaze B2 (B2_ENDPOINT, B2_BUCKET, B2_KEY_ID, B2_APP_KEY) não configuradas.");
   }
