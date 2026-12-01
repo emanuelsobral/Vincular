@@ -99,7 +99,7 @@ function renderNow(scroll=true){
  const prevTab=tabIndex();
  const sameSpace=main.dataset.space===(role || '');
  main.dataset.space=role || '';
- main.dataset.enter=(!route || route==='inicio')?'home':scroll && role && sameSpace && wasWorkspace?'tab':scroll?'page':'';
+ main.dataset.enter=(!route || route==='inicio')?'home':scroll && role && sameSpace && wasWorkspace?'tab':(scroll || window.VINCULAR_PUBLIC)?'page':'';
  careObserver?.disconnect();
  main.innerHTML=view;
  if(window.VINCULAR_PUBLIC)for(const a of document.querySelectorAll('a[href^="#"]')){

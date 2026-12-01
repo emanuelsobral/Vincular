@@ -495,7 +495,17 @@ dialog:has(.enlarged-preview),dialog:has(.content-preview) { width:min(1280px,ca
 .cover-form > #cover-status { grid-row:1; }
 .cover-form > .cover-fields,.cover-form > .cover-preview { grid-row:auto; }
 main[data-enter="tab"] .side a[aria-current] { animation:none; }
-main[data-enter="page"] > .page > :not(.prose),main[data-enter="page"] > .page > .prose > * { animation-duration:240ms;animation-delay:0ms; }
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation:none!important; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  main[data-enter="page"] > .page > :not(.prose),
+  main[data-enter="page"] > .page > .prose > * { animation-duration:440ms; }
+  .portal-content[data-tab-enter="next"] { animation:tab-in-next 300ms var(--ease-soft); }
+  .portal-content[data-tab-enter="prev"] { animation:tab-in-prev 300ms var(--ease-soft); }
+  .portal-content[data-tab-enter="fade"] { animation:rise-in 300ms var(--ease-soft); }
+}
 @media(max-width:780px){
  .cover-form > .cover-ops { position:static;padding:12px 0;border-block:1px solid var(--line); }
  .cover-ops { gap:10px; }

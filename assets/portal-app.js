@@ -23,6 +23,7 @@
     session: null,
     data: null,
     tab: 'materiais',
+    tabDir: 'fade',
     inviteToken: null,
   };
 
@@ -265,7 +266,7 @@
         <aside class="portal-sidebar">
           <nav class="side portal-side" aria-label="Navegação do portal">${nav}</nav>
         </aside>
-        <section class="portal-content">
+        <section class="portal-content" data-tab-enter="${esc(state.tabDir || 'fade')}">
           <header class="portal-section-head">
             <div>
               <h1>${esc(headTitle)}</h1>
@@ -319,7 +320,15 @@
     if (e.target.closest('[data-close]')) { dialog.close(); return; }
 
     const tabBtn = e.target.closest('[data-tab]');
-    if (tabBtn) { state.tab = tabBtn.dataset.tab; renderPortal(); return; }
+    if (tabBtn) {
+      const buttons = [...document.querySelectorAll('.portal-side [data-tab]')];
+      const prevIdx = buttons.findIndex((b) => b.dataset.tab === state.tab);
+      const nextIdx = buttons.findIndex((b) => b.dataset.tab === tabBtn.dataset.tab);
+      state.tabDir = prevIdx >= 0 && nextIdx >= 0 && nextIdx !== prevIdx ? (nextIdx > prevIdx ? 'next' : 'prev') : 'fade';
+      state.tab = tabBtn.dataset.tab;
+      renderPortal();
+      return;
+    }
 
     if (e.target.id === 'logout-btn') {
       await Identity.logout().catch(() => {});
