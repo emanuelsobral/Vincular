@@ -4,14 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:identity": "esbuild node_modules/@netlify/identity/dist/main.js --bundle --format=iife --global-name=VincularIdentity --platform=browser --minify --outfile=assets/identity-client.js"
+    "build:identity": "esbuild node_modules/@netlify/identity/dist/main.js --bundle --format=iife --global-name=VincularIdentity --platform=browser --minify --outfile=assets/identity-client.js",
+    "build:blocks": "esbuild scripts/blocks-toy.mjs --bundle --format=iife --platform=browser --minify --outfile=assets/blocks-toy.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.750.0",
     "@aws-sdk/s3-request-presigner": "^3.750.0",
     "@neondatabase/serverless": "^1.0.0",
     "@netlify/functions": "^5.2.0",
-    "@netlify/identity": "^1.0.0"
+    "@netlify/identity": "^1.0.0",
+    "matter-js": "^0.20.0"
   },
   "devDependencies": {
     "esbuild": "^0.25.0"

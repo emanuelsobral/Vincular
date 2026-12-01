@@ -1,6 +1,6 @@
 [build]
   publish = "dist"
-  command = "npm run build:identity && pip install -r tests/requirements.txt && python -m playwright install chromium && python scripts/build.py --publish"
+  command = "npm run build:identity && npm run build:blocks && pip install -r tests/requirements.txt && python -m playwright install chromium && python scripts/build.py --publish"
 
 [functions]
   directory = "netlify/functions"

@@ -40,18 +40,11 @@ function home(){return heroMarkup(loadCover().published)+'<section class="care">
 const back = '<a class="back" href="#inicio">Início</a>';
 const page = html => '<div class="wrap page">'+html+'</div>';
 function infanciaBlocksMarkup() {
-  return `<div class="blocks-toy" id="infancia-blocks" aria-label="Área interativa com blocos de madeira para empilhar">
-    <div class="blocks-head">
-      <span class="blocks-hint" id="blocks-status">Arraste os blocos para empilhar</span>
+  return `<div class="blocks-open" id="infancia-blocks" aria-label="Blocos de madeira interativos para empilhar">
+    <div class="blocks-stage" id="blocks-stage"></div>
+    <div class="blocks-foot">
+      <span class="blocks-hint" id="blocks-status">Arraste, empilhe ou jogue os blocos</span>
       <button type="button" class="blocks-reset" id="blocks-reset">Reorganizar</button>
-    </div>
-    <div class="blocks-stage" id="blocks-stage">
-      <div class="wood-block b-base" data-w="104" data-h="42" data-x="16" role="img" aria-label="Bloco oliva largo"></div>
-      <div class="wood-block b-mid" data-w="84" data-h="42" data-x="132" role="img" aria-label="Bloco areia"></div>
-      <div class="wood-block b-clay" data-w="68" data-h="42" data-x="228" role="img" aria-label="Bloco argila"></div>
-      <div class="wood-block b-cube" data-w="48" data-h="46" data-x="308" role="img" aria-label="Bloco sálvia"></div>
-      <div class="wood-block b-roof" data-w="74" data-h="44" data-x="368" role="img" aria-label="Telhado de madeira"></div>
-      <div class="blocks-floor" aria-hidden="true"></div>
     </div>
   </div>`;
 }
@@ -60,156 +53,21 @@ function mountInfanciaBlocks() {
   if (!stage) return;
   const statusEl = $('#blocks-status');
   const resetBtn = $('#blocks-reset');
-  const els = [...stage.querySelectorAll('.wood-block')];
-  const floorPad = 12;
-  let zTop = 5, dragging = null, raf = 0;
-
-  const items = els.map((el, i) => ({
-    el,
-    w: Number(el.dataset.w),
-    h: Number(el.dataset.h),
-    x: Number(el.dataset.x),
-    y: 0,
-    vy: 0,
-    rot: 0,
-    resting: true,
-    isRoof: el.classList.contains('b-roof'),
-    index: i,
-  }));
-
-  function floorY() { return stage.clientHeight - floorPad; }
-
-  function placeInitial() {
-    const sw = Math.max(stage.clientWidth, 300);
-    const totalW = items.reduce((sum, b) => sum + b.w, 0);
-    const gap = Math.max(6, Math.min(14, (sw - totalW - 24) / Math.max(1, items.length - 1)));
-    let cx = Math.max(10, (sw - (totalW + gap * (items.length - 1))) / 2);
-    const fy = floorY();
-    items.forEach((b) => {
-      b.x = Math.min(Math.max(8, cx), sw - b.w - 8);
-      b.y = fy - b.h;
-      b.vy = 0;
-      b.rot = 0;
-      b.resting = true;
-      cx += b.w + gap;
-    });
-    if (statusEl) statusEl.textContent = 'Arraste os blocos para empilhar';
-    draw();
+  if (window.VincularMountBlocks) {
+    window.VincularMountBlocks(stage, statusEl, resetBtn);
+    return;
   }
-
-  function supportY(b) {
-    let best = floorY() - b.h;
-    const bL = b.x + 6, bR = b.x + b.w - 6;
-    for (const o of items) {
-      if (o === b || o === dragging) continue;
-      if (o.isRoof) continue;
-      const oL = o.x, oR = o.x + o.w;
-      const overlap = Math.min(bR, oR) - Math.max(bL, oL);
-      if (overlap >= Math.min(b.w, o.w) * 0.28 && b.y + b.h <= o.y + 18) {
-        best = Math.min(best, o.y - b.h);
-      }
-    }
-    return best;
-  }
-
-  function checkTower() {
-    if (!statusEl) return;
-    const fy = floorY();
-    const stacked = items.filter((b) => b.resting && b.y + b.h < fy - 6).length;
-    if (stacked >= 4) statusEl.textContent = 'Torre completa! Muito bem.';
-    else if (stacked >= 2) statusEl.textContent = `Torre com ${stacked + 1} blocos`;
-    else statusEl.textContent = 'Arraste os blocos para empilhar';
-  }
-
-  function draw() {
-    for (const b of items) {
-      b.el.style.width = b.w + 'px';
-      b.el.style.height = b.h + 'px';
-      b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.rot.toFixed(1)}deg)`;
-    }
-  }
-
-  function step() {
-    let moving = false;
-    const sw = stage.clientWidth;
-    for (const b of items) {
-      if (b === dragging) continue;
-      const target = supportY(b);
-      if (b.y < target - 0.5 || b.vy < 0) {
-        b.resting = false;
-        b.vy += 0.95;
-        b.y += b.vy;
-        if (b.y >= target) {
-          b.y = target;
-          b.vy = Math.abs(b.vy) > 3.2 ? -b.vy * 0.18 : 0;
-          if (b.vy === 0) b.resting = true;
-        }
-        moving = true;
-      } else {
-        b.y = target;
-        b.vy = 0;
-        b.resting = true;
-      }
-      b.x = Math.min(Math.max(8, b.x), sw - b.w - 8);
-      if (Math.abs(b.rot) > 0.2) { b.rot *= 0.8; moving = true; } else b.rot = 0;
-    }
-    draw();
-    if (moving) raf = requestAnimationFrame(step);
-    else { raf = 0; checkTower(); }
-  }
-
-  function kickPhysics() {
-    if (!raf) raf = requestAnimationFrame(step);
-  }
-
-  items.forEach((b) => {
-    let offX = 0, offY = 0, lastX = 0;
-    b.el.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      dragging = b;
-      b.resting = false;
-      b.vy = 0;
-      b.el.classList.add('is-dragging');
-      b.el.style.zIndex = String(++zTop);
-      b.el.setPointerCapture(e.pointerId);
-      const rect = stage.getBoundingClientRect();
-      offX = e.clientX - rect.left - b.x;
-      offY = e.clientY - rect.top - b.y;
-      lastX = e.clientX;
-      kickPhysics();
-    });
-    b.el.addEventListener('pointermove', (e) => {
-      if (dragging !== b) return;
-      const rect = stage.getBoundingClientRect();
-      const nx = Math.min(Math.max(4, e.clientX - rect.left - offX), stage.clientWidth - b.w - 4);
-      const ny = Math.min(Math.max(4, e.clientY - rect.top - offY), floorY() - b.h);
-      const dx = e.clientX - lastX;
-      lastX = e.clientX;
-      b.x = nx;
-      b.y = ny;
-      b.rot = Math.max(-8, Math.min(8, dx * 0.6));
-      draw();
-    });
-    const drop = () => {
-      if (dragging !== b) return;
-      b.el.classList.remove('is-dragging');
-      for (const o of items) {
-        if (o === b || o.isRoof) continue;
-        const centerDiff = (o.x + o.w / 2) - (b.x + b.w / 2);
-        if (Math.abs(centerDiff) < 16 && b.y + b.h <= o.y + 18) {
-          b.x = o.x + (o.w - b.w) / 2;
-          break;
-        }
-      }
-      dragging = null;
-      kickPhysics();
+  const src = window.VINCULAR_PUBLIC ? '/assets/blocks-toy.js' : 'assets/blocks-toy.js';
+  if (!document.querySelector('script[data-blocks-toy]')) {
+    const s = document.createElement('script');
+    s.src = src;
+    s.dataset.blocksToy = '1';
+    s.onload = () => {
+      const st = $('#blocks-stage');
+      if (st && window.VincularMountBlocks) window.VincularMountBlocks(st, $('#blocks-status'), $('#blocks-reset'));
     };
-    b.el.addEventListener('pointerup', drop);
-    b.el.addEventListener('pointercancel', drop);
-  });
-
-  if (resetBtn) resetBtn.onclick = () => placeInitial();
-  placeInitial();
+    document.head.appendChild(s);
+  }
 }
 function service(s) {
   return page(`<a class="back" href="#atendimentos">Todos os atendimentos</a>
