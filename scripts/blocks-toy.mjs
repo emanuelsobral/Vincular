@@ -3,12 +3,12 @@ import Matter from "matter-js";
 const { Engine, Bodies, Body, Composite, Constraint, Vector } = Matter;
 
 const BLOCK_DEFS = [
-  { id: "base", cls: "b-base", shape: "rect", w: 126, h: 50, label: "Bloco oliva largo" },
-  { id: "mid", cls: "b-mid", shape: "rect", w: 102, h: 50, label: "Bloco areia" },
-  { id: "clay", cls: "b-clay", shape: "rect", w: 82, h: 50, label: "Bloco argila" },
-  { id: "cube", cls: "b-cube", shape: "rect", w: 58, h: 58, label: "Cubo sálvia" },
-  { id: "pillar", cls: "b-pillar", shape: "rect", w: 46, h: 74, label: "Pilar de madeira" },
-  { id: "roof", cls: "b-roof", shape: "tri", w: 92, h: 56, label: "Telhado de madeira" },
+  { id: "base", cls: "b-base", shape: "rect", w: 122, h: 42, label: "Bloco oliva largo" },
+  { id: "mid", cls: "b-mid", shape: "rect", w: 98, h: 42, label: "Bloco areia" },
+  { id: "clay", cls: "b-clay", shape: "rect", w: 78, h: 42, label: "Bloco argila" },
+  { id: "cube", cls: "b-cube", shape: "rect", w: 48, h: 48, label: "Cubo sálvia" },
+  { id: "pillar", cls: "b-pillar", shape: "rect", w: 42, h: 58, label: "Pilar de madeira" },
+  { id: "roof", cls: "b-roof", shape: "tri", w: 86, h: 48, label: "Telhado de madeira" },
 ];
 
 function createBlockEl(def) {
@@ -43,7 +43,7 @@ export function mountBlocks(stage, statusEl, resetBtn) {
   });
   let leftWall = Bodies.rectangle(-wallT / 2, height / 2, wallT, height * 3, { isStatic: true, restitution: 0.35 });
   let rightWall = Bodies.rectangle(width + wallT / 2, height / 2, wallT, height * 3, { isStatic: true, restitution: 0.35 });
-  let ceiling = Bodies.rectangle(width / 2, -wallT * 1.5, width + wallT * 2, wallT, { isStatic: true, restitution: 0.2 });
+  let ceiling = Bodies.rectangle(width / 2, -260, width + wallT * 2, wallT, { isStatic: true, restitution: 0.2 });
   Composite.add(world, [floor, leftWall, rightWall, ceiling]);
 
   const items = [];
@@ -105,7 +105,7 @@ export function mountBlocks(stage, statusEl, resetBtn) {
     const rect = stage.getBoundingClientRect();
     return {
       x: Math.min(Math.max(8, e.clientX - rect.left), width - 8),
-      y: Math.min(Math.max(-40, e.clientY - rect.top), height - 8),
+      y: Math.min(Math.max(-180, e.clientY - rect.top), height - 8),
     };
   }
 

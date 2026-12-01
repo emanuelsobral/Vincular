@@ -596,7 +596,7 @@ main[data-enter="tab"] .side a[aria-current] { animation:none; }
 
 /* Blocos de madeira soltos na página Infância (física Matter.js) */
 .blocks-open { margin-top:8px;max-width:560px;user-select:none; }
-.blocks-stage { position:relative;height:245px;border-bottom:1.5px solid #cbc5b0;overflow:visible;pointer-events:none; }
+.blocks-stage { position:relative;height:295px;border-bottom:1.5px solid #cbc5b0;overflow:visible;pointer-events:none; }
 .blocks-foot { position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px; }
 .blocks-hint { font-size:.82rem;line-height:1.4;color:var(--muted); }
 .blocks-reset { flex:none;border:0;background:none;padding:4px 0;min-height:32px;font-size:.82rem;font-weight:600;color:var(--olive);text-decoration:underline;text-underline-offset:4px;cursor:pointer; }
@@ -1355,7 +1355,7 @@ function mountInfanciaBlocks() {
     window.VincularMountBlocks(stage, statusEl, resetBtn);
     return;
   }
-  const src = window.VINCULAR_PUBLIC ? '/assets/blocks-toy.js?v=2' : 'assets/blocks-toy.js';
+  const src = window.VINCULAR_PUBLIC ? '/assets/blocks-toy.js?v=3' : 'assets/blocks-toy.js';
   if (!document.querySelector('script[data-blocks-toy]')) {
     const s = document.createElement('script');
     s.src = src;
