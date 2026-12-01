@@ -4,6 +4,7 @@
 
 [build.environment]
   BROWSER_CHANNEL = "chromium"
+  PYTHON_VERSION = "3.12"
 
 # Set SITE_URL to the final HTTPS origin in the build environment.
 # Only dist/ is published; sources, tests, backups and audit are excluded.
