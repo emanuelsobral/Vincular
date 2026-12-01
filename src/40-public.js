@@ -57,7 +57,7 @@ function mountInfanciaBlocks() {
     window.VincularMountBlocks(stage, statusEl, resetBtn);
     return;
   }
-  const src = window.VINCULAR_PUBLIC ? '/assets/blocks-toy.js' : 'assets/blocks-toy.js';
+  const src = window.VINCULAR_PUBLIC ? '/assets/blocks-toy.js?v=2' : 'assets/blocks-toy.js';
   if (!document.querySelector('script[data-blocks-toy]')) {
     const s = document.createElement('script');
     s.src = src;

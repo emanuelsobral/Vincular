@@ -32,11 +32,11 @@ export function mountBlocks(stage, statusEl, resetBtn) {
   });
   const world = engine.world;
 
-  let width = Math.max(stage.clientWidth, 320);
-  const height = Math.max(stage.clientHeight, 320);
+  let width = Math.max(stage.clientWidth, 300);
+  const height = stage.clientHeight || 245;
   const wallT = 80;
 
-  let floor = Bodies.rectangle(width / 2, height + wallT / 2 - 2, width + wallT * 2, wallT, {
+  let floor = Bodies.rectangle(width / 2, height + wallT / 2, width + wallT * 2, wallT, {
     isStatic: true,
     friction: 0.9,
     restitution: 0.2,
