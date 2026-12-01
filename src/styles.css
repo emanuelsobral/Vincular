@@ -509,3 +509,6 @@ main[data-enter="page"] > .page > :not(.prose),main[data-enter="page"] > .page >
   .about-intro { grid-template-columns:minmax(0,1fr); }
   .about-intro .portrait-slot { width:min(calc(100% - 36px),320px);max-width:none;justify-self:center; }
 }
+.side .side-btn { display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:.94rem;text-align:left;cursor:pointer;transition:background-color 180ms ease,color 180ms ease; }
+.side .side-btn:not([aria-current]):hover { background:#dce4d2; }
+.side .side-btn[aria-current] { background:var(--paper);color:var(--leaf-deep);font-weight:700; }

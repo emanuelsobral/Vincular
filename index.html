@@ -519,6 +519,9 @@ main[data-enter="page"] > .page > :not(.prose),main[data-enter="page"] > .page >
   .about-intro { grid-template-columns:minmax(0,1fr); }
   .about-intro .portrait-slot { width:min(calc(100% - 36px),320px);max-width:none;justify-self:center; }
 }
+.side .side-btn { display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:.94rem;text-align:left;cursor:pointer;transition:background-color 180ms ease,color 180ms ease; }
+.side .side-btn:not([aria-current]):hover { background:#dce4d2; }
+.side .side-btn[aria-current] { background:var(--paper);color:var(--leaf-deep);font-weight:700; }
 </style>
 </head>
 <body><a class="skip" href="#principal">Pular para o conteúdo</a><header id="header"></header><main id="principal" tabindex="-1"><div class="wrap page"><h1>Vincular</h1><p>Clínica de psicologia · Danielle Faria</p><p>Conheça os atendimentos e converse sobre o primeiro encontro.</p><a class="btn" href="https://wa.me/5513988807364">Falar pelo WhatsApp</a></div></main><footer id="footer"></footer>
@@ -1357,6 +1360,7 @@ function render(scroll=true){
   leaveTimer=setTimeout(()=>{delete main.dataset.leave;leaveScroll=false;renderNow(true);},kind==='page'?180:170);
 }
 function renderNow(scroll=true){
+ if(window.VINCULAR_PUBLIC&&/^#(invite_token|recovery_token|confirmation_token|access_token)=/.test(location.hash)){location.replace('/portal/'+location.hash);return;}
  if(disconnectPreview){disconnectPreview();disconnectPreview=null;}
  const {route,tab:sub,detail,id,invalidProfile}=currentSpace();let view;
  const entryPage = route === 'profissional' || route === 'paciente';

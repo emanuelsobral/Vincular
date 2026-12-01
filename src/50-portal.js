@@ -76,6 +76,7 @@ function render(scroll=true){
   leaveTimer=setTimeout(()=>{delete main.dataset.leave;leaveScroll=false;renderNow(true);},kind==='page'?180:170);
 }
 function renderNow(scroll=true){
+ if(window.VINCULAR_PUBLIC&&/^#(invite_token|recovery_token|confirmation_token|access_token)=/.test(location.hash)){location.replace('/portal/'+location.hash);return;}
  if(disconnectPreview){disconnectPreview();disconnectPreview=null;}
  const {route,tab:sub,detail,id,invalidProfile}=currentSpace();let view;
  const entryPage = route === 'profissional' || route === 'paciente';

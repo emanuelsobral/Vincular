@@ -70,6 +70,11 @@ def generate_pages(out,html,config,content,domain):
         browser.close()
     source.unlink()
     (out/'404.html').write_text(html.replace('<head>','<head><meta name="robots" content="noindex"><script>window.VINCULAR_ROUTE="indisponivel"</script>',1),encoding='utf-8')
+    portal_tpl=ROOT/'src/portal.html'
+    if portal_tpl.exists():
+        (out/'portal').mkdir(exist_ok=True)
+        css=(ROOT/'src/styles.css').read_text(encoding='utf-8')
+        (out/'portal/index.html').write_text(portal_tpl.read_text(encoding='utf-8').replace('{{CSS}}',css),encoding='utf-8')
     if domain:
         (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+html_tools.escape(domain+path(r))+'</loc></url>' for r in routes)+'</urlset>',encoding='utf-8')
     (out/'robots.txt').write_text('User-agent: *\nAllow: /\n'+('Sitemap: '+domain+'/sitemap.xml\n' if domain else ''),encoding='utf-8')
