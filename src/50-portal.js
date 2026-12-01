@@ -112,6 +112,7 @@ function renderNow(scroll=true){
  document.title=(main.querySelector('h1')?.innerText.replace(/\n/g,' ')||'Início')+' · Vincular';
  if($('#cover-form')) mountCoverEditor();
  if($('#site-form'))mountSiteEditor();
+ if($('#blocks-stage'))mountInfanciaBlocks();
  mountFilters();
  if(scroll){
    if(dialog.open)dialog.close();
