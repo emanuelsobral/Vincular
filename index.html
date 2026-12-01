@@ -1200,7 +1200,7 @@ function positionCoverImage(image,cover) {
 const siteKey='vincular.site.v1';
 const defaultSite={
   profile:{name:'Danielle Faria',crp:'',bio:'Danielle Soares de Faria é psicóloga da Vincular. Atende crianças, adolescentes e adultos e oferece atendimento familiar. Pais e responsáveis também podem buscar orientação parental para conversar sobre o cuidado com crianças e adolescentes.',approaches:'Danielle trabalha com a Terapia Cognitivo-Comportamental (TCC) e a Análise do Comportamento Aplicada (ABA). Na primeira conversa, você pode perguntar como essas abordagens orientam o acompanhamento no seu caso.',portrait:'',portraitAlt:''},
-  contact:{phone:whatsappNumber,location:'',address:'',hours:'',domain:'',email:''},
+  contact:{phone:whatsappNumber,location:'Diadema, SP',address:'Rua Amélia Eugênia, 146 — Diadema, SP',hours:'',domain:'',email:''},
   services:services.map(s=>({slug:s.slug,name:s.name,body:s.body,firstQuestion:s.firstQuestion,firstAnswer:s.firstAnswer,modalities:''}))
 };
 let previewSite=null,siteWorkingCopy=null,siteReadError=false;
@@ -1293,7 +1293,8 @@ function mountSiteEditor(){
 }
 function contactPage(){
   const c=siteContent().contact;
-  return page('<article class="prose">'+back+'<h1>Contato</h1><p>Converse com Danielle para saber sobre horários e combinar o primeiro encontro.</p>'+[c.location,c.address,c.hours].filter(Boolean).map(t=>'<p>'+escapeHTML(t)+'</p>').join('')+(c.email?'<p><a class="under" href="mailto:'+escapeHTML(c.email)+'">'+escapeHTML(c.email)+'</a></p>':'')+whatsappButton()+'</article>');
+  const mapLink=c.address?'<p><a class="under" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.address)+'" target="_blank" rel="noopener noreferrer">Abrir endereço no Google Maps</a></p>':'';
+  return page('<article class="prose">'+back+'<h1>Contato</h1><p>Converse com Danielle para saber sobre horários e combinar o primeiro encontro.</p>'+[c.location,c.address,c.hours].filter(Boolean).map(t=>'<p>'+escapeHTML(t)+'</p>').join('')+mapLink+(c.email?'<p><a class="under" href="mailto:'+escapeHTML(c.email)+'">'+escapeHTML(c.email)+'</a></p>':'')+whatsappButton()+'</article>');
 }
 
 // Desenho da borda da capa. Cada folha nasce no ponto em que se prende ao ramo.
@@ -1333,7 +1334,8 @@ function oliveBorder(side) {
 const coverFoliage = '<div class="cover-foliage" aria-hidden="true">'+oliveBorder('left')+oliveBorder('right')+'</div>';
 function heroMarkup(cover){
   const crop=(!cover.photo && cover.x===50 && cover.y===56) ? '' : ' style="object-position:'+cover.x+'% '+cover.y+'%"';
-  return '<div class="cover-scene">'+coverFoliage+'<div class="wrap hero"><div class="hero-copy"><div class="kicker">Clínica de psicologia</div><h1>'+coverHeading(cover)+'</h1><p>'+escapeHTML(siteContent().profile.name)+' acolhe crianças, adolescentes, adultos e famílias. O cuidado começa pela escuta da sua história.</p><div class="actions">'+whatsappButton()+'<a class="under" href="#atendimentos">Ver atendimentos</a></div><div class="hero-caption"><span>'+icon('pin')+'Presencial</span><i></i><span>'+icon('video')+'Online</span></div></div><figure class="hero-art"><div class="hero-frame"><img width="1122" height="1402" fetchpriority="high" src="'+(cover.photo || originalPhoto)+'" alt="'+escapeHTML(cover.alt)+'"'+crop+'>'+sprig+'</div><figcaption'+(cover.caption?'':' hidden')+'>'+escapeHTML(cover.caption)+'</figcaption></figure></div></div>' }
+  const loc = siteContent().contact.location;
+  return '<div class="cover-scene">'+coverFoliage+'<div class="wrap hero"><div class="hero-copy"><div class="kicker">Clínica de psicologia</div><h1>'+coverHeading(cover)+'</h1><p>'+escapeHTML(siteContent().profile.name)+' acolhe crianças, adolescentes, adultos e famílias. O cuidado começa pela escuta da sua história.</p><div class="actions">'+whatsappButton()+'<a class="under" href="#atendimentos">Ver atendimentos</a></div><div class="hero-caption"><span>'+icon('pin')+'Presencial'+(loc?' · '+escapeHTML(loc):'')+'</span><i></i><span>'+icon('video')+'Online</span></div></div><figure class="hero-art"><div class="hero-frame"><img width="1122" height="1402" fetchpriority="high" src="'+(cover.photo || originalPhoto)+'" alt="'+escapeHTML(cover.alt)+'"'+crop+'>'+sprig+'</div><figcaption'+(cover.caption?'':' hidden')+'>'+escapeHTML(cover.caption)+'</figcaption></figure></div></div>' }
 function home(){return heroMarkup(loadCover().published)+'<section class="care"><div class="wrap"><div class="section-top"><div><div class="kicker">Atendimentos</div><h2>Cuidado em cada fase</h2></div></div>'+cards()+'</div></section><section class="band"><div class="wrap"><div><div class="kicker">Orientação parental</div><h2>Um espaço para quem cuida.</h2></div><a class="btn light" href="#atendimento/orientacao-parental">Conhecer a orientação parental</a></div></section><section class="wrap section split profile"><div><div class="kicker">Sobre a psicóloga</div><h2>'+escapeHTML(siteContent().profile.name)+'</h2></div><div><p>'+escapeHTML(siteContent().profile.approaches)+'</p><a class="under" href="#sobre">Conhecer Danielle</a></div></section><section class="wrap section"><div class="section-top"><div><div class="kicker">Conteúdos</div><h2>Leituras para o cotidiano</h2></div><a class="under" href="#conteudos">Todos os conteúdos</a></div>'+articleList()+'</section>'}
 const back = '<a class="back" href="#inicio">Início</a>';
 const page = html => '<div class="wrap page">'+html+'</div>';
