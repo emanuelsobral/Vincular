@@ -22,10 +22,13 @@ export async function requireSession(): Promise<AuthSession | null> {
   if (!user || !user.email) return null;
 
   const email = user.email.trim().toLowerCase();
-  const adminEmail = (Netlify.env.get("ADMIN_EMAIL") || "").trim().toLowerCase();
+  const adminEmails = (Netlify.env.get("ADMIN_EMAIL") || "")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
   const isAdmin =
     (Array.isArray(user.roles) && user.roles.includes("admin")) ||
-    (Boolean(adminEmail) && email === adminEmail);
+    adminEmails.includes(email);
 
   if (isAdmin) {
     return { userId: user.id, email, isAdmin: true, patient: null };

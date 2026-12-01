@@ -3,8 +3,11 @@ import type { UserSignupEvent } from "@netlify/functions";
 export default {
   userSignup(event: UserSignupEvent) {
     const email = (event.user.email || "").trim().toLowerCase();
-    const adminEmail = (Netlify.env.get("ADMIN_EMAIL") || "").trim().toLowerCase();
-    const roles = adminEmail && email === adminEmail ? ["admin"] : ["patient"];
+    const adminEmails = (Netlify.env.get("ADMIN_EMAIL") || "")
+      .split(",")
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean);
+    const roles = adminEmails.includes(email) ? ["admin"] : ["patient"];
     return {
       user: {
         ...event.user,
