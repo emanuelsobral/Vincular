@@ -122,7 +122,7 @@
   function renderPortal() {
     const { session, data } = state;
     const isAdmin = session.isAdmin;
-    syncTopbar(session.email, isAdmin ? 'Painel da Danielle' : `Área do paciente · ${session.patient?.roleLabel || 'Paciente'}`);
+    syncTopbar(session.email, isAdmin ? 'Painel Vincular' : `Área do paciente · ${session.patient?.roleLabel || 'Paciente'}`);
 
     const activeMaterials = (data.materials || []).filter((m) => !m.archived);
     const activeTasks = (data.tasks || []).filter((t) => !t.archived);
