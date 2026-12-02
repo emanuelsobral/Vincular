@@ -14,7 +14,7 @@ class Publication(unittest.TestCase):
     def test_static_pages_work_without_javascript(self):
         context=self.browser.new_context(java_script_enabled=False)
         page=context.new_page()
-        for route,title in [('/','Cada história'),('/sobre/','Danielle Faria'),('/atendimento/familia/','Atendimento familiar'),('/contato/','Contato')]:
+        for route,title in [('/','Cada história'),('/sobre/','Danielle Faria'),('/atendimento/orientacao-parental/','Orientação parental'),('/contato/','Contato')]:
             page.goto(BASE+route)
             expect(page.locator('main h1')).to_contain_text(title)
             self.assertGreater(page.locator('main').inner_text().__len__(),80)

@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.getenv("VINCULAR_BASE_URL", (ROOT / "index.html").as_uri())
 OUT = ROOT / "audit"
-SERVICES = ["infancia", "adolescencia", "vida-adulta", "familia", "orientacao-parental"]
+SERVICES = ["infancia", "adolescencia", "vida-adulta", "orientacao-parental"]
 ROUTES = ["inicio", "atendimentos", "sobre", "contato", "conteudos", "leitura/0", "leitura/1",
           *["atendimento/" + s for s in SERVICES], "paciente", "profissional",
           *["painel/" + s for s in ["materiais", "tarefas", "devolucoes", "blog", "biblioteca", "dados", "editar", "editar/pagina-inicial", "editar/apresentacao", "editar/atendimentos", "editar/contato"]],
@@ -131,8 +131,8 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(len(messages), 5)
 
     def test_family_is_distinct_from_parental(self):
-        self.page.locator('.care-card[href="#atendimento/familia"]').click()
-        expect(self.page.locator("h1")).to_have_text("Atendimento familiar")
+        self.page.locator('.care-card[href="#atendimento/vida-adulta"]').click()
+        expect(self.page.locator("h1")).to_have_text("Vida adulta")
         self.go("atendimento/orientacao-parental")
         expect(self.page.locator("h1")).to_have_text("Orientação parental")
 

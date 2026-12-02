@@ -31,7 +31,7 @@ def generate_pages(out,html,config,content,domain):
     domain=domain.rstrip('/')
     source=out/'render-source.html'
     source.write_text(assemble().replace('<head>','<head><script>'+config+'</script>',1),encoding='utf-8')
-    routes=['inicio','atendimentos','sobre','conteudos','contato']+['atendimento/'+s for s in ['infancia','adolescencia','vida-adulta','familia','orientacao-parental']]
+    routes=['inicio','atendimentos','sobre','conteudos','contato']+['atendimento/'+s for s in ['infancia','adolescencia','vida-adulta','orientacao-parental']]
     routes+=['leitura/'+a['id'] for a in (content or {}).get('articles',[]) if a.get('reviewed') and not a.get('archived')]
     if any(not re.fullmatch(r'[a-zA-Z0-9/-]+',r) or '..' in r for r in routes):raise ValueError('Unsafe route')
     def path(route):return '/' if route=='inicio' else '/'+route+'/'

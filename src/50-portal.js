@@ -84,7 +84,7 @@ function renderNow(scroll=true){
  renderFrame(role, entryPage, route === 'atendimento' ? sub : undefined);
  if(window.VINCULAR_PUBLIC&&['painel','meu-espaco','profissional','paciente'].includes(route))view=page('<h1>Acesso indisponível</h1><p>O portal ainda não está disponível. Entre em contato com Danielle.</p>'+whatsappButton());
  else if(invalidProfile)view=page('<h1>Perfil indisponível</h1><p>Escolha um perfil de demonstração para continuar.</p><a class="btn" href="#paciente">Escolher perfil</a>');
- else if(route==='atendimentos')view=page(back+'<div class="page-head"><h1>Atendimentos</h1><p class="intro">Conheça os atendimentos para crianças, adolescentes, adultos e famílias.</p></div>'+cards('h2')+'<div class="item"><div><h2 class="work-title">Orientação parental</h2><p>Para pais e responsáveis que buscam apoio nas questões do dia a dia com crianças e adolescentes.</p></div><a class="btn outline" href="#atendimento/orientacao-parental">Conhecer a orientação parental</a></div>');
+ else if(route==='atendimentos')view=page(back+'<div class="page-head"><h1>Atendimentos</h1><p class="intro">Conheça os atendimentos para crianças, adolescentes, adultos e a orientação parental.</p></div>'+cards('h2')+'<div class="item"><div><h2 class="work-title">Orientação parental</h2><p>Para pais e responsáveis que buscam apoio nas questões do dia a dia com crianças e adolescentes.</p></div><a class="btn outline" href="#atendimento/orientacao-parental">Conhecer a orientação parental</a></div>');
  else if(route==='atendimento'&&services.some(s=>s.slug===sub))view=service({...services.find(s=>s.slug===sub),...siteContent().services.find(s=>s.slug===sub)});
  else if(route==='contato')view=contactPage();
  else if(route==='sobre')view=about();

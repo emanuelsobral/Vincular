@@ -8,9 +8,6 @@ const services = [
  {slug:'vida-adulta',name:'Vida adulta',icon:'sun',blurb:'Tempo para olhar para si, suas escolhas e suas relações.',body:'A psicoterapia oferece um espaço de conversa sobre questões do cotidiano, relações e experiências. Você pode procurar Danielle para saber mais sobre o primeiro encontro e as modalidades disponíveis.',
   firstQuestion:'O que posso dizer na primeira mensagem?',
   firstAnswer:'Um “Olá, estou procurando psicoterapia para mim” já abre a conversa. Se preferir atendimento presencial ou online, mencione sua preferência e pergunte sobre os horários.'},
- {slug:'familia',name:'Atendimento familiar',cardTitle:'Família',icon:'family',blurb:'Um espaço para a família conversar sobre o que vive e ouvir o que cada pessoa tem a dizer.',body:'O atendimento familiar é voltado à família como um todo. Nas conversas, os familiares podem falar sobre mudanças na rotina, ouvir como cada pessoa vive a mesma situação e pensar juntos em como lidar com ela.',
-  firstQuestion:'Quem participa da primeira conversa?',
-  firstAnswer:'Ao entrar em contato, você pode contar quem gostaria de participar. Danielle conversa com vocês sobre como organizar o primeiro encontro em família.'},
  {slug:'orientacao-parental',name:'Orientação parental',icon:'book',body:'Pais e responsáveis podem conversar sobre o cuidado e as relações familiares. Se a sua dúvida é sobre como acompanhar uma criança ou um adolescente, você pode começar por aqui.',
   firstQuestion:'A orientação parental é um espaço para mim?',
   firstAnswer:'Se você cuida de uma criança ou de um adolescente e quer conversar sobre limites, rotina ou relações em casa, pode começar por aqui. Diga à Danielle que você busca orientação para si, como responsável.'}

@@ -1,6 +1,6 @@
 const siteKey='vincular.site.v1';
 const defaultSite={
-  profile:{name:'Danielle Faria',crp:'',bio:'Danielle Soares de Faria é psicóloga da Vincular. Atende crianças, adolescentes e adultos e oferece atendimento familiar. Pais e responsáveis também podem buscar orientação parental para conversar sobre o cuidado com crianças e adolescentes.',approaches:'Danielle trabalha com a Terapia Cognitivo-Comportamental (TCC) e a Análise do Comportamento Aplicada (ABA). Na primeira conversa, você pode perguntar como essas abordagens orientam o acompanhamento no seu caso.',portrait:'',portraitAlt:''},
+  profile:{name:'Danielle Faria',crp:'',bio:'Danielle Soares de Faria é psicóloga da Vincular. Atende crianças, adolescentes e adultos, além de oferecer orientação parental para pais e responsáveis que buscam apoio no cuidado com crianças e adolescentes.',approaches:'Danielle trabalha com a Terapia Cognitivo-Comportamental (TCC) e a Análise do Comportamento Aplicada (ABA). Na primeira conversa, você pode perguntar como essas abordagens orientam o acompanhamento no seu caso.',portrait:'',portraitAlt:''},
   contact:{phone:whatsappNumber,location:'Diadema, SP',address:'Rua Amélia Eugênia, 146 — Diadema, SP',hours:'',domain:'',email:''},
   services:services.map(s=>({slug:s.slug,name:s.name,body:s.body,firstQuestion:s.firstQuestion,firstAnswer:s.firstAnswer,modalities:''}))
 };

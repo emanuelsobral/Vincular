@@ -35,7 +35,6 @@ const contactMessages = {
   "infancia": "Olá, Danielle! Gostaria de saber como funciona o atendimento para crianças e como os responsáveis participam do primeiro encontro.",
   "adolescencia": "Olá, Danielle! Gostaria de saber como funciona o atendimento para adolescentes. Como podemos combinar uma primeira conversa?",
   "vida-adulta": "Olá, Danielle! Estou buscando psicoterapia para mim. Você tem horários disponíveis para atendimento presencial ou online?",
-  "familia": "Olá, Danielle! Gostaria de saber como funciona o atendimento familiar e como podemos combinar uma primeira conversa.",
   "orientacao-parental": "Olá, Danielle! Tenho interesse na orientação parental. Como funciona o primeiro encontro para quem cuida de uma criança ou adolescente?"
 };
 function whatsappUrl(serviceSlug) {
