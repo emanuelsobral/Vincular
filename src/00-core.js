@@ -29,7 +29,7 @@ function brand(href = '#inicio', label = 'Vincular, página inicial', full = fal
 const sprig = '<svg class="spray" viewBox="0 0 80 120" fill="#edf0df" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 118Q36 72 53 8" fill="none"/><path d="M24 95Q6 85 7 65Q24 74 24 95ZM29 83Q40 60 61 61Q49 78 29 83ZM37 64Q18 53 21 32Q36 44 37 64ZM41 51Q53 30 70 30Q62 46 41 51ZM47 32Q36 19 39 3Q51 15 47 32ZM52 19Q57 6 68 2Q67 12 52 19Z"/></svg>';
 const navLinks = '<a href="#atendimentos">Atendimentos</a><a href="#sobre">Sobre Danielle</a><a href="#conteudos">Conteúdos</a><a href="#contato">Contato</a>';
 const publicHeader='<div class="wrap navrow">'+brand()+'<nav class="navigation" aria-label="Principal">'+navLinks+'</nav><div class="nav-end"><a class="btn outline" href="#paciente">'+icon('user')+'Área do paciente</a><button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu" data-act="menu">'+icon('menu')+'</button></div></div><nav class="mobile-nav wrap" id="mobile-menu" aria-label="Menu móvel">'+navLinks+'</nav>';
-const whatsappNumber = '5513988807364';
+const whatsappNumber = '5511992401697';
 const contactMessages = {
   "geral": "Olá, Danielle! Conheci a Vincular pelo site e gostaria de saber como funciona o primeiro atendimento.",
   "infancia": "Olá, Danielle! Gostaria de saber como funciona o atendimento para crianças e como os responsáveis participam do primeiro encontro.",

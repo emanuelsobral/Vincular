@@ -61,7 +61,7 @@ class Improvements(ProjectTests):
         self.page.get_by_role('button',name='Confirmar publicação').click()
         self.go('contato')
         expect(self.page.locator('main')).to_contain_text('Cidade de teste')
-        expect(self.page.locator('main a[href*="wa.me"]')).to_have_attribute('href', __import__('re').compile('https://wa.me/5513988807364'))
+        expect(self.page.locator('main a[href*="wa.me"]')).to_have_attribute('href', __import__('re').compile('https://wa.me/5511992401697'))
 
     def test_new_services_publish_escaped_text(self):
         self.go('painel/editar/atendimentos')

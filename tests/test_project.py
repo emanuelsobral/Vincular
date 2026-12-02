@@ -125,7 +125,7 @@ class ProjectTests(unittest.TestCase):
             link = self.page.locator('main a[href^="https://wa.me/"]')
             uri = urlparse(link.get_attribute("href"))
             self.assertEqual(uri.netloc, "wa.me")
-            self.assertEqual(uri.path, "/5513988807364")
+            self.assertEqual(uri.path, "/5511992401697")
             messages.add(parse_qs(uri.query)["text"][0])
             self.assertIn("noopener", link.get_attribute("rel"))
         self.assertEqual(len(messages), 5)
